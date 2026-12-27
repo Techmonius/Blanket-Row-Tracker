@@ -16,6 +16,9 @@
   .actions{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:19px}.primary{background:var(--accent-dark);border:0;border-radius:15px;padding:15px;font-weight:750;color:white;min-height:56px;font-size:1.05rem}.primary:active{transform:scale(.985)}.subtle{border:1px solid var(--line);background:transparent;color:var(--accent-dark);font-weight:650;border-radius:15px;padding:11px 14px;min-height:46px}.subtle:active{background:var(--soft)}.primary svg{vertical-align:-5px;margin-right:6px;width:21px;height:21px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{padding:14px 16px;min-width:0}.stat .number{font-size:1.7rem;font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:-.06em;color:var(--accent-dark);line-height:1.1;overflow-wrap:anywhere}.stat .label{color:var(--muted);font-size:.77rem;font-weight:600;margin-top:5px}
   .section-title{font-size:1.05rem;margin:0 0 12px}.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.color{border:1px solid var(--line);background:transparent;display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border-radius:13px;color:var(--ink);font-weight:650;font-size:.87rem;padding:8px 5px}.color[aria-pressed=true]{border:2px solid var(--accent-dark);background:var(--soft)}.swatch{width:17px;height:17px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px #0002;display:inline-block}.color[data-color=Bark] .swatch,.swatch.Bark{background:var(--bark)}.color[data-color=Honey] .swatch,.swatch.Honey{background:var(--honey)}.color[data-color=Olive] .swatch,.swatch.Olive{background:var(--olive)}.color-note{margin:10px 0 0;color:var(--muted);font-size:.8rem}.mini{padding:17px 18px}.entries{list-style:none;margin:0;padding:0}.entry{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:.9rem}.entry:first-child{border-top:0;padding-top:0}.entry:last-child{padding-bottom:0}.entry small{color:var(--muted);font-size:.78rem}.entry .row-color{display:flex;align-items:center;gap:6px;white-space:nowrap}.empty{color:var(--muted);font-size:.87rem;margin:0}.details summary{font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;list-style:none}.details summary::-webkit-details-marker{display:none}.details summary::after{content:"+";color:var(--muted);font-size:1.4rem}.details[open] summary::after{content:"–"}.details .pt{margin:13px 0 0;font-size:.86rem;color:var(--muted)}.pattern-table{width:100%;border-collapse:collapse;margin-top:13px;font-size:.81rem;line-height:1.45}.pattern-table td{padding:9px 6px;border-top:1px solid var(--line);vertical-align:top}.pattern-table td:first-child{width:62px;font-weight:650;color:var(--accent-dark)}.pattern-table tr:nth-child(5){background:#fae8d077}.footer{text-align:center;color:var(--muted);font-size:.75rem;margin:1px 0}
   dialog{padding:0;border:1px solid var(--line);border-radius:24px;width:min(calc(100% - 32px),440px);background:var(--card);color:var(--ink);box-shadow:0 16px 60px #0004}dialog::backdrop{background:#27312266}.dlg{padding:23px}.dlg h2{font:600 1.6rem Georgia,serif;margin:0 0 9px}.dlg p{font-size:.87rem;color:var(--muted);margin:0 0 17px}.field{display:grid;gap:6px;margin:13px 0;font-weight:650;font-size:.9rem}.field input,.field select{border:1px solid var(--line);border-radius:13px;background:var(--paper);color:var(--ink);min-height:48px;padding:10px 13px;width:100%}.dlg-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}.error{color:#a14327;font-size:.82rem;min-height:0}.error:empty{display:none}
+  .completion{padding:18px 18px 16px}.completion-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.completion-head h2{margin:0;font-size:1.05rem}.percent{font-weight:750;font-variant-numeric:tabular-nums;color:var(--accent-dark);font-size:1.2rem;white-space:nowrap}.completion-main{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:17px}.blanket-meter{aspect-ratio:32/36;width:100%;display:flex;flex-direction:column-reverse;border-radius:9px;overflow:hidden;background:var(--soft);position:relative;box-shadow:0 1px 3px #0002}.blanket-band{position:relative;min-height:0;background:color-mix(in srgb,var(--yarn) 12%,var(--soft));overflow:hidden}.blanket-band+.blanket-band{border-bottom:1px solid var(--card)}.blanket-band[data-color=Bark]{--yarn:var(--bark)}.blanket-band[data-color=Honey]{--yarn:var(--honey)}.blanket-band[data-color=Olive]{--yarn:var(--olive)}.blanket-fill{position:absolute;inset:auto 0 0;height:0;background:var(--yarn);transition:height .35s ease;overflow:hidden}.blanket-fill::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(80deg,transparent 0px,transparent 4px,#ffffff13 5px,transparent 6px);opacity:.7}.blanket-edge{position:absolute;inset:0;pointer-events:none;border:1px solid #0002;border-radius:9px}.blanket-edge::before,.blanket-edge::after{content:"";position:absolute;top:0;bottom:0;width:5px;background:#0001}.blanket-edge::before{left:7px}.blanket-edge::after{right:7px}.length-total{font-size:1.85rem;line-height:1.15;font-weight:750;color:var(--accent-dark);letter-spacing:-.045em;font-variant-numeric:tabular-nums}.length-unit{font-size:.88rem;letter-spacing:0;font-weight:600;color:var(--muted)}.length-remaining{color:var(--muted);font-size:.8rem;margin:4px 0 10px}.length-block{display:flex;gap:6px;align-items:center;font-size:.87rem;font-weight:700;line-height:1.3}.length-block .swatch{width:13px;height:13px}.length-block-note{font-size:.8rem;color:var(--muted);margin:4px 0 0;line-height:1.35}.length-actions{display:grid;grid-template-columns:auto 1fr auto;gap:8px;margin-top:15px}.length-actions button{padding:10px 8px;min-width:48px;font-size:.84rem}.length-actions .measure{font-weight:700}.length-plan{display:flex;gap:4px;align-items:center;font-size:.73rem;font-weight:650;color:var(--muted);flex-wrap:wrap;margin:11px 0 0}.length-plan .swatch{width:11px;height:11px}.plan-part{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.plan-sep{color:var(--line)}.length-complete{display:inline-block;color:var(--accent-dark);font-weight:750}.measure-help{font-size:.82rem;color:var(--muted);margin:7px 0 0}.length-actions .subtle{border-radius:12px}
+  @media(prefers-reduced-motion:reduce){.blanket-fill{transition:none}}
+  @media(max-width:360px){.completion-main{grid-template-columns:94px minmax(0,1fr);gap:12px}.length-total{font-size:1.55rem}}
   @media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#22251e;--card:#2c3027;--ink:#f0ebdf;--muted:#b4b7a7;--line:#474c40;--accent:#a8b59b;--accent-dark:#aebb9f;--soft:#383e31;--cable:#edbb82;--cable-bg:#513a28}.primary,.step.current{color:#22281c}.step.done{background:#4d5a44;color:#e4efda}.step.cable.current{background:#a96e37;color:#fff}.pattern-table tr:nth-child(5){background:#513a28}}
   @media(max-width:360px){.app{padding:16px 12px 26px;gap:12px}.card{padding:16px}.steps{gap:4px}.step{height:34px;border-radius:8px}.stitch{font-size:.89rem;padding:6px}.colors{gap:5px}.color{gap:4px;padding:6px 3px;font-size:.79rem}}
 </style>
@@ -32,6 +35,27 @@
     <div class="instruction" aria-live="polite"><h2 class="instruction-heading" id="instructionTitle">Row 1 instructions</h2><div class="sequence" id="sequence"></div><p class="tip" id="tip"></p></div>
     <div class="actions"><button type="button" id="finish" class="primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Finish row</button><button type="button" id="undo" class="subtle" disabled>Undo</button></div>
   </section>
+  <section class="card completion" aria-label="Blanket length completion">
+    <div class="completion-head"><h2>Blanket completion</h2><span class="percent" id="lengthPercent">49%</span></div>
+    <div class="completion-main">
+      <div class="blanket-meter" id="blanketMeter" role="progressbar" aria-label="Length completed" aria-valuemin="0" aria-valuemax="36" aria-valuenow="17.5">
+        <div class="blanket-band" data-color="Bark" style="flex:8"><div class="blanket-fill"></div></div>
+        <div class="blanket-band" data-color="Olive" style="flex:2"><div class="blanket-fill"></div></div>
+        <div class="blanket-band" data-color="Honey" style="flex:16"><div class="blanket-fill"></div></div>
+        <div class="blanket-band" data-color="Olive" style="flex:2"><div class="blanket-fill"></div></div>
+        <div class="blanket-band" data-color="Bark" style="flex:8"><div class="blanket-fill"></div></div>
+        <div class="blanket-edge" aria-hidden="true"></div>
+      </div>
+      <div aria-live="polite">
+        <div class="length-total"><span id="lengthValue">17.5</span><span class="length-unit"> / 36″</span></div>
+        <div class="length-remaining" id="lengthRemaining">18.5″ remaining</div>
+        <div class="length-block" id="lengthBlock"><span class="swatch Honey" id="lengthSwatch"></span><span id="lengthBlockValue">Honey · 7.5 / 16″</span></div>
+        <p class="length-block-note" id="lengthBlockNote">8.5″ until next Olive stripe</p>
+      </div>
+    </div>
+    <div class="length-actions"><button type="button" class="subtle" id="lengthMinus" aria-label="Subtract half an inch">− ½″</button><button type="button" class="subtle measure" id="measure">Set measurement</button><button type="button" class="subtle" id="lengthPlus" aria-label="Add half an inch">+ ½″</button></div>
+    <div class="length-plan" aria-label="Planned color blocks from bottom to top"><span class="plan-part"><span class="swatch Bark"></span>8″</span><span class="plan-sep">·</span><span class="plan-part"><span class="swatch Olive"></span>2″</span><span class="plan-sep">·</span><span class="plan-part"><span class="swatch Honey"></span>16″</span><span class="plan-sep">·</span><span class="plan-part"><span class="swatch Olive"></span>2″</span><span class="plan-sep">·</span><span class="plan-part"><span class="swatch Bark"></span>8″</span></div>
+  </section>
   <div class="stats" aria-label="Body progress"><section class="card stat"><div class="number" id="total">0</div><div class="label">Body rows completed</div></section><section class="card stat"><div class="number" id="repeatsDone">0</div><div class="label">Full repeats completed</div></section></div>
   <section class="card mini"><h2 class="section-title">Current yarn color</h2><div class="colors" aria-label="Choose current yarn color"><button class="color" data-color="Bark" aria-pressed="false"><span class="swatch"></span>Bark</button><button class="color" data-color="Honey" aria-pressed="false"><span class="swatch"></span>Honey</button><button class="color" data-color="Olive" aria-pressed="false"><span class="swatch"></span>Olive</button></div><p class="color-note" id="colorNote">Choose your current color. Changing color won't reset your row.</p></section>
   <section class="card mini"><h2 class="section-title">Recently finished</h2><ul class="entries" id="history"></ul><p class="empty" id="empty">No rows recorded yet.</p></section>
@@ -39,6 +63,7 @@
   <p class="footer" id="saveStatus">Progress saves on this device.</p>
 </main>
 <dialog id="position"><form class="dlg" id="positionForm"><h2>Set your position</h2><p>Enter the next body row you need to knit. If you're unsure of the repeat number, start with repeat 1.</p><label class="field">Repeat number<input type="number" min="1" max="100000" step="1" inputmode="numeric" id="repeatInput" required></label><label class="field">Next row to knit<select id="rowInput"><option value="1">Row 1 — right side</option><option value="2">Row 2 — wrong side</option><option value="3">Row 3 — right side</option><option value="4">Row 4 — wrong side</option><option value="5">Row 5 — cable crosses</option><option value="6">Row 6 — wrong side</option><option value="7">Row 7 — right side</option><option value="8">Row 8 — wrong side</option></select></label><p id="positionError" class="error" role="alert"></p><div class="dlg-actions"><button class="subtle" id="cancel" type="button">Cancel</button><button class="primary" type="submit">Set position</button></div></form></dialog>
+<dialog id="measurement"><form class="dlg" id="measurementForm"><h2>Set blanket measurement</h2><p>Enter the total knitted length, or just the number of inches knitted in your current color block.</p><label class="field">Measure by<select id="measureMode"><option value="total">Total blanket length</option><option value="0">First Bark block (8″)</option><option value="1">First Olive stripe (2″)</option><option value="2">Honey block (16″)</option><option value="3">Second Olive stripe (2″)</option><option value="4">Final Bark block (8″)</option></select></label><label class="field">Inches knitted<input type="number" id="measureInput" min="0" max="36" step="any" inputmode="decimal" required></label><p id="measureHint" class="measure-help"></p><p id="measurementError" class="error" role="alert"></p><div class="dlg-actions"><button class="subtle" id="measureCancel" type="button">Cancel</button><button class="primary" type="submit">Save length</button></div></form></dialog>
 <script>
 "use strict";
 const PATTERN = [
@@ -52,13 +77,64 @@ const PATTERN = [
   "K12 P4 K2 P124 K2 P4 K12"
 ];
 const KEY="blanket-row-tracker-v1", COLORS=["Bark","Honey","Olive"];
+const LENGTH_KEY="blanket-length-v1";
+const BLOCKS=[{color:"Bark",length:8,start:0},{color:"Olive",length:2,start:8},{color:"Honey",length:16,start:10},{color:"Olive",length:2,start:26},{color:"Bark",length:8,start:28}];
+const GOAL=36;
+const formatLength=n=>String(Math.round(n*100)/100);
+const clampLength=n=>Math.max(0,Math.min(GOAL,Math.round(n*100)/100));
+const blockProgress=(total,block)=>Math.max(0,Math.min(block.length,total-block.start));
+const activeBlock=total=>BLOCKS.findIndex(block=>total<block.start+block.length);
+let length=17.5,lengthWritable=true;
+try{const stored=localStorage.getItem(LENGTH_KEY);if(stored!==null&&stored.trim()!==""&&Number.isFinite(Number(stored))&&Number(stored)>=0&&Number(stored)<=GOAL)length=Number(stored)}catch(e){lengthWritable=false}
+
 const $=id=>document.getElementById(id);
 const positionFor=count=>({row:count%8+1,repeat:Math.floor(count/8)+1});
 const countFor=(repeat,row)=>(repeat-1)*8+row-1;
 let state={count:0,color:null,history:[],undo:[]}, writable=true;
 function validSnapshot(obj){return obj&&Number.isSafeInteger(obj.count)&&obj.count>=0&&obj.count<800000&&Array.isArray(obj.history)&&[null,...COLORS].includes(obj.color)}
 try{const saved=JSON.parse(localStorage.getItem(KEY));if(validSnapshot(saved)&&Array.isArray(saved.undo)){state=saved;state.undo=state.undo.filter(validSnapshot)}}catch(e){writable=false}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));writable=true}catch(e){writable=false}$("saveStatus").textContent=writable?"Progress saves on this device.":"Progress cannot save automatically in this browser."}
+function updateSaveStatus(){$("saveStatus").textContent=writable&&lengthWritable?"Progress saves on this device.":"Some progress cannot save automatically in this browser."}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));writable=true}catch(e){writable=false}updateSaveStatus()}
+function setLength(n){if(!Number.isFinite(n))return;length=clampLength(n);try{localStorage.setItem(LENGTH_KEY,String(length));lengthWritable=true}catch(e){lengthWritable=false}renderLength();updateSaveStatus()}
+function renderLength(){
+ const index=activeBlock(length),done=index<0,block=done?null:BLOCKS[index];
+ $("lengthPercent").textContent=Math.round(length/GOAL*100)+"%";
+ $("lengthValue").textContent=formatLength(length);
+ $("lengthRemaining").textContent=done?"Finished!":formatLength(GOAL-length)+"″ remaining";
+ $("blanketMeter").setAttribute("aria-valuenow",String(length));
+ $("blanketMeter").setAttribute("aria-valuetext",formatLength(length)+" of 36 inches, "+Math.round(length/GOAL*100)+" percent complete");
+ document.querySelectorAll(".blanket-fill").forEach((el,i)=>{el.style.height=(blockProgress(length,BLOCKS[i])/BLOCKS[i].length*100)+"%"});
+ $("lengthSwatch").hidden=done;
+ if(done){$("lengthBlockValue").textContent="Blanket length complete";$("lengthBlockNote").textContent="All five color blocks are finished."}
+ else{
+  $("lengthSwatch").className="swatch "+block.color;
+  $("lengthBlockValue").textContent=block.color+" · "+formatLength(blockProgress(length,block))+" / "+block.length+"″";
+  const remaining=formatLength(block.start+block.length-length);
+  const target=index<4?(BLOCKS[index+1].color==="Olive"?"the next Olive stripe":BLOCKS[index+1].color):"the final edge";
+  $("lengthBlockNote").textContent=remaining+"″ until "+target;
+  if(index===4&&length<34)$("lengthBlockNote").textContent=formatLength(34-length)+"″ until the top garter border";
+ }
+ $("lengthMinus").disabled=length<=0;$("lengthPlus").disabled=length>=GOAL;
+}
+function refreshMeasureInput(){
+ const mode=$("measureMode").value;
+ const block=mode==="total"?null:BLOCKS[Number(mode)];
+ $("measureInput").max=String(block?block.length:GOAL);
+ $("measureInput").value=formatLength(block?blockProgress(length,block):length);
+ $("measureHint").textContent=block?"Previous blocks count as "+block.start+"″. Enter up to "+block.length+"″ in this block.":"Measure from your cast-on edge, including the bottom border.";
+ $("measurementError").textContent="";
+}
+$("lengthMinus").addEventListener("click",()=>setLength(length-.5));
+$("lengthPlus").addEventListener("click",()=>setLength(length+.5));
+$("measure").addEventListener("click",()=>{const active=activeBlock(length);$("measureMode").value=active<0?"total":String(active);refreshMeasureInput();$("measurement").showModal()});
+$("measureMode").addEventListener("change",refreshMeasureInput);
+$("measureCancel").addEventListener("click",()=>$("measurement").close());
+$("measurementForm").addEventListener("submit",e=>{
+ e.preventDefault();const mode=$("measureMode").value,block=mode==="total"?null:BLOCKS[Number(mode)],n=Number($("measureInput").value),max=block?block.length:GOAL;
+ if(!Number.isFinite(n)||n<0||n>max||$("measureInput").value.trim()===""){$("measurementError").textContent="Enter a length from 0 to "+max+" inches.";return}
+ setLength(n+(block?block.start:0));$("measurement").close()
+});
+
 function checkpoint(){state.undo.push({count:state.count,color:state.color,history:state.history.slice()});if(state.undo.length>100)state.undo.shift()}
 function finish(){if(state.count>=799999)return;checkpoint();const pos=positionFor(state.count);state.history.unshift({row:pos.row,repeat:pos.repeat,color:state.color,time:new Date().toISOString()});state.history=state.history.slice(0,8);state.count++;save();render()}
 function undo(){const prev=state.undo.pop();if(!prev)return;state.count=prev.count;state.color=prev.color;state.history=prev.history;save();render()}
@@ -76,7 +152,7 @@ function render(){
  $("colorNote").textContent=state.color?"Working in "+state.color+". Keep the repeat continuous when changing yarn.":"Choose your current color. Changing color won't reset your row.";
  const list=$("history");list.replaceChildren();$("empty").hidden=state.history.length>0;
  for(const record of state.history.slice(0,5)){const li=document.createElement("li");li.className="entry";const name=document.createElement("div");name.textContent="Repeat "+record.repeat+" · Row "+record.row;const sub=document.createElement("small");sub.textContent=record.row===5?"Cable cross":"Finished";name.append(document.createElement("br"),sub);li.append(name);if(COLORS.includes(record.color)){const color=document.createElement("span");color.className="row-color";const dot=document.createElement("span");dot.className="swatch "+record.color;color.append(dot,document.createTextNode(record.color));li.append(color)}list.append(li)}
- $("saveStatus").textContent=writable?"Progress saves on this device.":"Progress cannot save automatically in this browser.";
+ updateSaveStatus();
 }
 $("finish").addEventListener("click",finish);$("undo").addEventListener("click",undo);
 document.querySelectorAll(".color").forEach(b=>b.addEventListener("click",()=>setColor(b.dataset.color)));
@@ -84,7 +160,7 @@ $("edit").addEventListener("click",()=>{const p=positionFor(state.count);$("repe
 $("cancel").addEventListener("click",()=>$("position").close());
 $("positionForm").addEventListener("submit",e=>{e.preventDefault();const repeat=Number($("repeatInput").value),row=Number($("rowInput").value);if(!Number.isInteger(repeat)||repeat<1||repeat>100000||!Number.isInteger(row)||row<1||row>8){$("positionError").textContent="Enter a valid repeat and row number.";return}setPosition(repeat,row);$("position").close()});
 PATTERN.forEach((row,i)=>{const tr=document.createElement("tr"),a=document.createElement("td"),b=document.createElement("td");a.textContent="Row "+(i+1);b.textContent=row;tr.append(a,b);$("patternTable").append(tr)});
-render();
+render();renderLength();
 </script>
 </body>
 </html>
