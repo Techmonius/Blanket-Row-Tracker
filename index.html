@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#f3efe5">
 <title>Blanket Row Tracker</title>
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/icon-180.png">
-<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-yarn-180.png">
+<link rel="icon" type="image/png" href="/icon-yarn-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Blanket Tracker">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -68,7 +68,7 @@
   <section class="card mini"><h2 class="section-title">Recently finished</h2><ul class="entries" id="history"></ul><p class="empty" id="empty">No rows recorded yet.</p></section>
   <details class="card mini details"><summary>Full pattern reference</summary><p class="pt">Body: 160 stitches, 20 stitches per 4″. Begin with the 2″ Bark garter border. Work the 8-row repeat continuously, including through color changes. Change colors on a right-side row; end with a 2″ Bark garter border after reaching 34″ total length.</p><table class="pattern-table" aria-label="Full eight-row repeat"><tbody id="patternTable"></tbody></table><p class="pt"><strong>C4F:</strong> hold 2 stitches in front, knit 2, then knit 2 from cable needle. <strong>C4B:</strong> hold 2 stitches in back, knit 2, then knit 2 from cable needle.</p><p class="pt">Two 2″ Olive accent stripes. The body-row counter excludes the garter borders.</p></details>
   <p class="footer" id="saveStatus">Progress saves on this device.</p>
-  <div class="app-version"><span id="appVersion">Version 3.0.0</span><span aria-hidden="true">·</span><button type="button" id="checkUpdate">Check for updates</button><span class="update-status" id="updateStatus" role="status"></span></div>
+  <div class="app-version"><span id="appVersion">Version 3.0.1</span><span aria-hidden="true">·</span><button type="button" id="checkUpdate">Check for updates</button><span class="update-status" id="updateStatus" role="status"></span></div>
 </main>
 <dialog id="position"><form class="dlg" id="positionForm"><h2>Set your position</h2><p>Enter the next body row you need to knit. If you're unsure of the repeat number, start with repeat 1.</p><label class="field">Repeat number<input type="number" min="1" max="100000" step="1" inputmode="numeric" id="repeatInput" required></label><label class="field">Next row to knit<select id="rowInput"><option value="1">Row 1 — right side</option><option value="2">Row 2 — wrong side</option><option value="3">Row 3 — right side</option><option value="4">Row 4 — wrong side</option><option value="5">Row 5 — cable crosses</option><option value="6">Row 6 — wrong side</option><option value="7">Row 7 — right side</option><option value="8">Row 8 — wrong side</option></select></label><p id="positionError" class="error" role="alert"></p><div class="dlg-actions"><button class="subtle" id="cancel" type="button">Cancel</button><button class="primary" type="submit">Set position</button></div></form></dialog>
 <dialog id="measurement"><form class="dlg" id="measurementForm"><h2>Set blanket measurement</h2><p>Enter the total knitted length, or just the number of inches knitted in your current color block.</p><label class="field">Measure by<select id="measureMode"><option value="total">Total blanket length</option><option value="0">First Bark block (8″)</option><option value="1">First Olive stripe (2″)</option><option value="2">Honey block (16″)</option><option value="3">Second Olive stripe (2″)</option><option value="4">Final Bark block (8″)</option></select></label><label class="field">Inches knitted<input type="number" id="measureInput" min="0" max="36" step="any" inputmode="decimal" required></label><p id="measureHint" class="measure-help"></p><p id="measurementError" class="error" role="alert"></p><div class="dlg-actions"><button class="subtle" id="measureCancel" type="button">Cancel</button><button class="primary" type="submit">Save length</button></div></form></dialog>
@@ -173,7 +173,7 @@ render();renderLength();
 <script>
 "use strict";
 // For every future release, increment this APP_VERSION, version.json, and sw.js CACHE_VERSION together.
-const APP_VERSION="3.0.0";
+const APP_VERSION="3.0.1";
 const updateBtn=document.getElementById("checkUpdate"),updateStatus=document.getElementById("updateStatus");
 const UPDATE_ATTEMPT_KEY="blanket-app-update-attempt";
 let updateInProgress=false,registration=null,availableVersion=null;

@@ -1,9 +1,9 @@
 "use strict";
 // Every published app change must bump CACHE_VERSION, APP_VERSION in index.html, and version.json.
-const CACHE_VERSION="3.0.0";
+const CACHE_VERSION="3.0.1";
 const CACHE_PREFIX="blanket-tracker-shell-";
 const CACHE_NAME=CACHE_PREFIX+CACHE_VERSION;
-const SHELL=["/","/manifest.webmanifest","/icon-180.png","/icon-192.png","/icon-512.png","/icon-maskable-512.png"];
+const SHELL=["/","/manifest.webmanifest","/icon-yarn-180.png","/icon-yarn-192.png","/icon-yarn-512.png","/icon-yarn-maskable-512.png"];
 self.addEventListener("install",event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE_NAME);
