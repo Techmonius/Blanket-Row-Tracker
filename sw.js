@@ -1,6 +1,6 @@
 "use strict";
 // Keep this release in sync with APP_VERSION in index.html and version.json.
-const CACHE_VERSION="4.0.0";
+const CACHE_VERSION="4.0.1";
 const CACHE_PREFIX="blanket-tracker-shell-";
 const CACHE_NAME=CACHE_PREFIX+CACHE_VERSION;
 const BASE=new URL("./",self.location.href);
