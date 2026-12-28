@@ -1,15 +1,23 @@
-# Blanket Row Tracker
+# Yarn Project Tracker (formerly Blanket Row Tracker)
 
-A mobile-friendly knitting row counter and color-block blanket length tracker. This is a standalone app, separate from Water-Tracking-App.
+A mobile-friendly knitting/crochet project tracker with independent row counters, repeat patterns, yarn colors, goals, notes and project archives. The original cable blanket retains its row instructions, color-block plan, measurement controls and progress.
 
 ## Hosting and releases
 
-GitHub Pages serves the static files from the `main` branch root. The app uses a relative service-worker scope so it cannot control other Pages projects on the same domain. For a new app release, update the version in `index.html`, `version.json`, and `sw.js` together. Commit and push, then allow Pages to deploy. The app checks for updates when opened.
+GitHub Pages serves the static files from the main branch root. The URL, manifest identity, service worker scope and lavender yarn icon remain the same. For a new release, increment APP_VERSION in index.html, version.json, and CACHE_VERSION in sw.js together. Commit and push to main for Pages to deploy. The app checks for updates when opened.
 
-## Back up or transfer progress
+## Projects and saved data
 
-On the source tracker, open **Backup & transfer → Export progress** and copy the backup or download the JSON file. On the destination tracker, choose **Restore progress** and paste the backup or select the file. Confirm the restored row, repeat, yarn color, and length. Do not remove the old Home Screen app until the transfer has been verified. Progress is saved locally on the device; backups are not uploaded to GitHub.
+Create a project, customize its pattern repeat, row instructions, yarn colors, needle size, notes and optional row or inch goal; use the project picker to switch. Archive completed projects in Project settings and reopen them any time. All progress is saved locally (not uploaded to GitHub). Version 4 migrates the legacy blanket row count, history, undo stack, yarn color and length automatically on the same device; legacy storage keys are left untouched.
+
+## Backup & transfer
+
+Export projects to copy or download a JSON backup of all projects, including archived projects. Import accepts the new multi-project backup and the old blanket-only backup, and imports as separate projects instead of silently replacing existing records. Save backups before clearing device data or moving devices. A new home-screen installation is not needed for the version 4 update.
 
 ## Source history
 
-The initial application was built on ChatGPT Sites. Its source snapshots were migrated to this repository as chronological commits; each imported commit records its original source commit SHA. The GitHub copy is the primary source going forward.
+The initial application was built on ChatGPT Sites. Its source snapshots were migrated to this repository as chronological commits; each imported commit records its original source commit SHA. GitHub is the primary source going forward.
+
+## Regression tests
+
+Run `node tests/project-model.test.cjs` from the repository root (no dependencies). Tests cover migration, independent progress, row and length goals, custom repeats, yarn selection, undo, archives, persistence, legacy and current backup imports, and recovery from malformed storage.

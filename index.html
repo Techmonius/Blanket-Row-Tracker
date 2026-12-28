@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f3efe5">
-<title>Blanket Row Tracker</title>
+<title>Yarn Project Tracker</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-yarn-180.png">
 <link rel="icon" type="image/png" href="./icon-yarn-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Blanket Tracker">
+<meta name="apple-mobile-web-app-title" content="Yarn Tracker">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   :root{color-scheme:light;--paper:#f4f0e7;--card:#fffdf8;--ink:#2b3327;--muted:#686e60;--line:#dfdfd2;--accent:#526043;--accent-dark:#37462b;--soft:#ebeee4;--cable:#945625;--cable-bg:#fae8d0;--bark:#785443;--honey:#dda54e;--olive:#738052;--radius:22px}
-  *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9d7948;outline-offset:3px}button:disabled{cursor:default;opacity:.45}button{touch-action:manipulation}
+  *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9d7948;outline-offset:3px}button:disabled{cursor:default;opacity:.45}button{touch-action:manipulation}
   .app{max-width:540px;margin:auto;padding:22px 18px max(30px,env(safe-area-inset-bottom));display:grid;gap:14px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 2px}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;font-weight:700;color:var(--muted);margin:0 0 3px}.head h1{font-family:Georgia,serif;letter-spacing:-.04em;font-size:1.9rem;line-height:1.12;margin:0;font-weight:600}.head p:last-child{margin:4px 0 0;font-size:.83rem;color:var(--muted)}.icon-btn{border:1px solid var(--line);background:var(--card);border-radius:50%;display:grid;place-items:center;flex:none;width:48px;height:48px;color:var(--accent-dark)}.icon-btn svg{height:22px;width:22px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 5px 20px #26351a07}.main{padding:22px 18px 18px}.row-meta{display:flex;justify-content:space-between;align-items:center;gap:8px}.chip{font-size:.77rem;font-weight:700;letter-spacing:.01em;border-radius:999px;padding:6px 10px;background:var(--soft);color:var(--accent-dark)}.chip.cross{background:var(--cable-bg);color:var(--cable)}.quiet{font-size:.82rem;color:var(--muted);font-weight:600}
   .hero{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:11px 0 1px;font-variant-numeric:tabular-nums}.hero .big{font:600 clamp(4.4rem,20vw,6.2rem)/.94 Georgia,serif;color:var(--accent-dark);letter-spacing:-.085em}.hero .denom{font-size:1.25rem;font-weight:600;color:var(--muted)}.hero-caption{text-align:center;margin:6px 0 19px;font-size:.9rem;color:var(--muted)}
@@ -29,21 +29,52 @@
   @media(max-width:360px){.completion-main{grid-template-columns:94px minmax(0,1fr);gap:12px}.length-total{font-size:1.55rem}}
   @media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#22251e;--card:#2c3027;--ink:#f0ebdf;--muted:#b4b7a7;--line:#474c40;--accent:#a8b59b;--accent-dark:#aebb9f;--soft:#383e31;--cable:#edbb82;--cable-bg:#513a28}.primary,.step.current{color:#22281c}.step.done{background:#4d5a44;color:#e4efda}.step.cable.current{background:#a96e37;color:#fff}.pattern-table tr:nth-child(5){background:#513a28}}
   @media(max-width:360px){.app{padding:16px 12px 26px;gap:12px}.card{padding:16px}.steps{gap:4px}.step{height:34px;border-radius:8px}.stitch{font-size:.89rem;padding:6px}.colors{gap:5px}.color{gap:4px;padding:6px 3px;font-size:.79rem}}
+
+  [hidden]{display:none!important}
+  .project-bar{padding:15px 16px;display:grid;gap:10px}
+  .project-bar-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .project-bar h2{margin:0;font-size:.98rem}.new-btn{min-height:42px;padding:8px 13px;font-size:.9rem;border-radius:12px}
+  .project-switch{display:flex;align-items:center;gap:8px}
+  .project-switch select{min-width:0;width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px;min-height:47px;font-weight:650;text-overflow:ellipsis}
+  .project-switch .subtle{font-size:.85rem;white-space:nowrap;padding:9px 12px}
+  .project-status{font-size:.82rem;color:var(--muted);margin:0}
+  .fields-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fields-grid .field{margin:5px 0}
+  .field textarea{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:11px 13px;min-height:90px;width:100%;resize:vertical;font-size:16px;font-weight:400}
+  .field input,.field select{font-size:16px;font-weight:400}
+  .field .field-help{font-size:.79rem;color:var(--muted);font-weight:400}
+  .project-management{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.project-management button{flex:1}
+  .generic-meter{width:100%;height:16px;border-radius:999px;overflow:hidden;background:var(--soft);border:1px solid var(--line);margin:10px 0}.generic-fill{height:100%;background:#9484be;border-radius:999px;transition:width .3s ease}
+  .completion-caption{color:var(--muted);font-size:.87rem;margin:4px 0 0}.row-instructions{font-size:1rem;white-space:pre-wrap;overflow-wrap:anywhere}
+  .head h1{overflow-wrap:anywhere}.colors{grid-template-columns:repeat(auto-fit,minmax(95px,1fr))}.color{overflow-wrap:anywhere;min-width:0;word-break:break-word}.row-color{max-width:50%;overflow-wrap:anywhere;white-space:normal!important}
+  .details.generic .pattern-table tr:nth-child(5){background:transparent}.details .pt{white-space:pre-wrap;overflow-wrap:anywhere}
+  .hero .big{font-size:clamp(2.9rem,16vw,6.2rem)}.hero .big.long{font-size:clamp(2.3rem,11vw,4.4rem)}
+  .repeat-track{height:8px;border-radius:999px;background:var(--soft);overflow:hidden;margin-bottom:9px}.repeat-track i{height:100%;display:block;background:var(--accent-dark)}
+  .empty-state{text-align:center;padding:28px 20px}.empty-state h2{font-family:Georgia,serif;font-size:1.45rem;margin-top:0}.empty-state p{color:var(--muted)}
+  .archive-label{color:var(--muted);font-size:.85rem}
+  .dialog-scroll{max-height:min(85dvh,800px);overflow-y:auto;overscroll-behavior:contain}
+  .project-bar .primary{background:#665484;color:white}
+  .project-bar .subtle{min-height:47px}
+  @media(max-width:360px){.project-bar{padding:12px}.fields-grid{grid-template-columns:1fr}.project-switch .subtle{padding:8px}}
 </style>
 </head>
 <body>
 <main class="app">
-  <header class="head"><div><div class="eyebrow">Knitting project</div><h1>Blanket row tracker</h1><p>160 stitches · 8-row cable repeat · US 6</p></div><button id="edit" class="icon-btn" type="button" aria-label="Set current position"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button></header>
-  <section class="card main" aria-label="Current knitting row">
+  <section class="card project-bar" aria-label="Manage projects">
+    <div class="project-bar-top"><h2>My projects</h2><button id="newProject" class="primary new-btn" type="button">+ New project</button></div>
+    <div class="project-switch"><select id="projectSelect" aria-label="Switch project"></select><button id="editProject" class="subtle" type="button">Project settings</button></div>
+    <p class="project-status" id="projectStatus"></p>
+  </section>
+  <header class="head project-content"><div><div class="eyebrow" id="projectType">Knitting project</div><h1 id="projectTitle">Cable blanket</h1><p id="projectMeta">160 stitches · 8-row cable repeat · US 6</p></div><button id="edit" class="icon-btn" type="button" aria-label="Set current position"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button></header>
+  <section class="card main project-content" aria-label="Current knitting row">
     <div class="row-meta"><span class="chip" id="side">Right side</span><span class="quiet" id="repeat">Repeat 1</span></div>
-    <div class="hero"><span class="big" id="row">1</span><span class="denom">/ 8</span></div>
+    <div class="hero"><span class="big" id="row">1</span><span class="denom" id="denom">/ 8</span></div>
     <div class="hero-caption">Next row to knit</div>
-    <div class="steps" id="steps" aria-label="Progress through the eight-row repeat"></div>
-    <div class="repeat-caption"><span id="inRepeat">0 of 8 rows done</span><span id="cableCountdown">Cable cross in 4 rows</span></div>
-    <div class="instruction" aria-live="polite"><h2 class="instruction-heading" id="instructionTitle">Row 1 instructions</h2><div class="sequence" id="sequence"></div><p class="tip" id="tip"></p></div>
+    <div class="steps" id="steps" aria-label="Progress through the repeat"></div><div id="repeatTrack" class="repeat-track" hidden><i id="repeatFill"></i></div>
+    <div class="repeat-caption" id="repeatCaption"><span id="inRepeat">0 of 8 rows done</span><span id="cableCountdown">Cable cross in 4 rows</span></div>
+    <div class="instruction" id="instructionBox" aria-live="polite"><h2 class="instruction-heading" id="instructionTitle">Row 1 instructions</h2><div class="sequence" id="sequence"></div><p class="tip" id="tip"></p></div>
     <div class="actions"><button type="button" id="finish" class="primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Finish row</button><button type="button" id="undo" class="subtle" disabled>Undo</button></div>
   </section>
-  <section class="card completion" aria-label="Blanket length completion">
+  <section class="card completion project-content" id="blanketCompletion" aria-label="Blanket length completion">
     <div class="completion-head"><h2>Blanket completion</h2><span class="percent" id="lengthPercent">49%</span></div>
     <div class="completion-main">
       <div class="blanket-meter" id="blanketMeter" role="progressbar" aria-label="Length completed" aria-valuemin="0" aria-valuemax="36" aria-valuenow="17.5">
@@ -64,140 +95,367 @@
     <div class="length-actions"><button type="button" class="subtle" id="lengthMinus" aria-label="Subtract half an inch">− ½″</button><button type="button" class="subtle measure" id="measure">Set measurement</button><button type="button" class="subtle" id="lengthPlus" aria-label="Add half an inch">+ ½″</button></div>
     <div class="length-plan" aria-label="Planned color blocks from bottom to top"><span class="plan-part"><span class="swatch Bark"></span>8″</span><span class="plan-sep">·</span><span class="plan-part"><span class="swatch Olive"></span>2″</span><span class="plan-sep">·</span><span class="plan-part"><span class="swatch Honey"></span>16″</span><span class="plan-sep">·</span><span class="plan-part"><span class="swatch Olive"></span>2″</span><span class="plan-sep">·</span><span class="plan-part"><span class="swatch Bark"></span>8″</span></div>
   </section>
-  <div class="stats" aria-label="Body progress"><section class="card stat"><div class="number" id="total">0</div><div class="label">Body rows completed</div></section><section class="card stat"><div class="number" id="repeatsDone">0</div><div class="label">Full repeats completed</div></section></div>
-  <section class="card mini"><h2 class="section-title">Current yarn color</h2><div class="colors" aria-label="Choose current yarn color"><button class="color" data-color="Bark" aria-pressed="false"><span class="swatch"></span>Bark</button><button class="color" data-color="Honey" aria-pressed="false"><span class="swatch"></span>Honey</button><button class="color" data-color="Olive" aria-pressed="false"><span class="swatch"></span>Olive</button></div><p class="color-note" id="colorNote">Choose your current color. Changing color won't reset your row.</p></section>
-  <section class="card mini"><h2 class="section-title">Recently finished</h2><ul class="entries" id="history"></ul><p class="empty" id="empty">No rows recorded yet.</p></section>
-  <section class="card mini"><h2 class="section-title">Backup &amp; transfer</h2><p class="backup-copy">Keep a copy of your row count, measurements, yarn color, and knitting history so you can restore them on another device or website.</p><div class="backup-actions"><button type="button" class="subtle" id="exportProgress">Export progress</button><button type="button" class="subtle" id="importProgress">Restore progress</button></div></section>
-  <details class="card mini details"><summary>Full pattern reference</summary><p class="pt">Body: 160 stitches, 20 stitches per 4″. Begin with the 2″ Bark garter border. Work the 8-row repeat continuously, including through color changes. Change colors on a right-side row; end with a 2″ Bark garter border after reaching 34″ total length.</p><table class="pattern-table" aria-label="Full eight-row repeat"><tbody id="patternTable"></tbody></table><p class="pt"><strong>C4F:</strong> hold 2 stitches in front, knit 2, then knit 2 from cable needle. <strong>C4B:</strong> hold 2 stitches in back, knit 2, then knit 2 from cable needle.</p><p class="pt">Two 2″ Olive accent stripes. The body-row counter excludes the garter borders.</p></details>
+  <section class="card completion project-content" id="genericCompletion" hidden aria-label="Project completion">
+    <div class="completion-head"><h2>Project completion</h2><span class="percent" id="genericPercent"></span></div>
+    <div class="length-total"><span id="genericValue"></span><span id="genericUnit" class="length-unit"></span></div>
+    <div class="generic-meter" id="genericMeter" role="progressbar" aria-label="Project progress" aria-valuemin="0"><div class="generic-fill" id="genericFill"></div></div>
+    <p class="completion-caption" id="genericRemaining"></p>
+    <div class="length-actions" id="genericLengthActions" hidden><button type="button" class="subtle" id="genericMinus" aria-label="Subtract half an inch">− ½″</button><button type="button" class="subtle" id="genericMeasure">Set measurement</button><button type="button" class="subtle" id="genericPlus" aria-label="Add half an inch">+ ½″</button></div>
+  </section>
+  <div class="stats project-content" id="stats" aria-label="Project row progress"><section class="card stat"><div class="number" id="total">0</div><div class="label" id="totalLabel">Body rows completed</div></section><section class="card stat" id="repeatStat"><div class="number" id="repeatsDone">0</div><div class="label">Full repeats completed</div></section></div>
+  <section class="card mini project-content" id="colorCard"><h2 class="section-title">Current yarn color</h2><div class="colors" id="colors" aria-label="Choose current yarn color"><button class="color" data-color="Bark" aria-pressed="false"><span class="swatch"></span>Bark</button><button class="color" data-color="Honey" aria-pressed="false"><span class="swatch"></span>Honey</button><button class="color" data-color="Olive" aria-pressed="false"><span class="swatch"></span>Olive</button></div><p class="color-note" id="colorNote">Choose your current color. Changing color won't reset your row.</p></section>
+  <section class="card mini project-content" id="historyCard"><h2 class="section-title">Recently finished</h2><ul class="entries" id="history"></ul><p class="empty" id="empty">No rows recorded yet.</p></section>
+  <section class="card mini"><h2 class="section-title">Backup &amp; transfer</h2><p class="backup-copy">Export all projects, including archived projects, patterns, measurements and row history. Backups stay on your device.</p><div class="backup-actions"><button type="button" class="subtle" id="exportProgress">Export projects</button><button type="button" class="subtle" id="importProgress">Import backup</button></div></section>
+  <details class="card mini details project-content" id="blanketPattern"><summary>Full pattern reference</summary><p class="pt">Body: 160 stitches, 20 stitches per 4″. Begin with the 2″ Bark garter border. Work the 8-row repeat continuously, including through color changes. Change colors on a right-side row; end with a 2″ Bark garter border after reaching 34″ total length.</p><table class="pattern-table" aria-label="Full eight-row repeat"><tbody id="patternTable"></tbody></table><p class="pt"><strong>C4F:</strong> hold 2 stitches in front, knit 2, then knit 2 from cable needle. <strong>C4B:</strong> hold 2 stitches in back, knit 2, then knit 2 from cable needle.</p><p class="pt">Two 2″ Olive accent stripes. The body-row counter excludes the garter borders.</p></details>
+  <details class="card mini details generic project-content" id="genericPattern" hidden><summary>Pattern &amp; notes</summary><p class="pt" id="projectNotes"></p><table class="pattern-table" id="genericTableWrap" aria-label="Project repeat"><tbody id="genericPatternTable"></tbody></table></details>
+  <section id="emptyProjects" class="card empty-state" hidden><h2>Ready for your next project?</h2><p>Start a new project to track rows, a pattern repeat and your progress.</p><button class="primary" type="button" id="emptyNew">Create project</button></section>
   <p class="footer" id="saveStatus">Progress saves on this device.</p>
-  <div class="app-version"><span id="appVersion">Version 3.0.2</span><span aria-hidden="true">·</span><button type="button" id="checkUpdate">Check for updates</button><span class="update-status" id="updateStatus" role="status"></span></div>
+  <div class="app-version"><span id="appVersion">Version 4.0.0</span><span aria-hidden="true">·</span><button type="button" id="checkUpdate">Check for updates</button><span class="update-status" id="updateStatus" role="status"></span></div>
 </main>
-<dialog id="position"><form class="dlg" id="positionForm"><h2>Set your position</h2><p>Enter the next body row you need to knit. If you're unsure of the repeat number, start with repeat 1.</p><label class="field">Repeat number<input type="number" min="1" max="100000" step="1" inputmode="numeric" id="repeatInput" required></label><label class="field">Next row to knit<select id="rowInput"><option value="1">Row 1 — right side</option><option value="2">Row 2 — wrong side</option><option value="3">Row 3 — right side</option><option value="4">Row 4 — wrong side</option><option value="5">Row 5 — cable crosses</option><option value="6">Row 6 — wrong side</option><option value="7">Row 7 — right side</option><option value="8">Row 8 — wrong side</option></select></label><p id="positionError" class="error" role="alert"></p><div class="dlg-actions"><button class="subtle" id="cancel" type="button">Cancel</button><button class="primary" type="submit">Set position</button></div></form></dialog>
-<dialog id="measurement"><form class="dlg" id="measurementForm"><h2>Set blanket measurement</h2><p>Enter the total knitted length, or just the number of inches knitted in your current color block.</p><label class="field">Measure by<select id="measureMode"><option value="total">Total blanket length</option><option value="0">First Bark block (8″)</option><option value="1">First Olive stripe (2″)</option><option value="2">Honey block (16″)</option><option value="3">Second Olive stripe (2″)</option><option value="4">Final Bark block (8″)</option></select></label><label class="field">Inches knitted<input type="number" id="measureInput" min="0" max="36" step="any" inputmode="decimal" required></label><p id="measureHint" class="measure-help"></p><p id="measurementError" class="error" role="alert"></p><div class="dlg-actions"><button class="subtle" id="measureCancel" type="button">Cancel</button><button class="primary" type="submit">Save length</button></div></form></dialog>
-<dialog id="backupExport"><div class="dlg"><h2>Export knitting progress</h2><p>Copy this backup into the other app, or download it as a file. Your current progress stays here.</p><textarea id="backupOutput" class="backup-text" readonly aria-label="Knitting progress backup"></textarea><div class="backup-status" id="exportStatus" role="status"></div><div class="backup-dialog-actions"><button class="primary" id="copyBackup" type="button">Copy backup</button><button class="subtle" id="downloadBackup" type="button">Download</button><button class="subtle" id="closeExport" type="button">Close</button></div></div></dialog>
-<dialog id="backupImport"><form class="dlg" id="backupForm"><h2>Restore knitting progress</h2><p>Paste a previously exported backup, or choose a downloaded JSON file. Restoring replaces this browser's current tracker data.</p><textarea id="backupInput" class="backup-text" placeholder="Paste backup here" aria-label="Paste backup"></textarea><label class="field">Or choose backup file<input class="backup-file" id="backupFile" type="file" accept=".json,application/json"></label><p class="error" id="backupError" role="alert"></p><div class="dlg-actions"><button type="button" class="subtle" id="cancelImport">Cancel</button><button type="submit" class="primary">Restore backup</button></div></form></dialog>
+<dialog id="position"><form class="dlg" id="positionForm"><h2>Set your position</h2><p id="positionHint">Enter the next row you need to knit.</p><label class="field" id="absoluteField" hidden>Rows already completed<input type="number" min="0" max="799999" step="1" inputmode="numeric" id="absoluteInput"></label><label class="field" id="repeatField">Repeat number<input type="number" min="1" max="100000" step="1" inputmode="numeric" id="repeatInput" required></label><label class="field" id="nextRowField">Next row to knit<select id="rowInput"><option value="1">Row 1 — right side</option><option value="2">Row 2 — wrong side</option><option value="3">Row 3 — right side</option><option value="4">Row 4 — wrong side</option><option value="5">Row 5 — cable crosses</option><option value="6">Row 6 — wrong side</option><option value="7">Row 7 — right side</option><option value="8">Row 8 — wrong side</option></select></label><p id="positionError" class="error" role="alert"></p><div class="dlg-actions"><button class="subtle" id="cancel" type="button">Cancel</button><button class="primary" type="submit">Set position</button></div></form></dialog>
+<dialog id="measurement"><form class="dlg" id="measurementForm"><h2 id="measurementTitle">Set blanket measurement</h2><p id="measurementDescription">Enter the total knitted length, or just the number of inches knitted in your current color block.</p><label class="field" id="measureModeField">Measure by<select id="measureMode"><option value="total">Total blanket length</option><option value="0">First Bark block (8″)</option><option value="1">First Olive stripe (2″)</option><option value="2">Honey block (16″)</option><option value="3">Second Olive stripe (2″)</option><option value="4">Final Bark block (8″)</option></select></label><label class="field">Inches knitted<input type="number" id="measureInput" min="0" max="36" step="any" inputmode="decimal" required></label><p id="measureHint" class="measure-help"></p><p id="measurementError" class="error" role="alert"></p><div class="dlg-actions"><button class="subtle" id="measureCancel" type="button">Cancel</button><button class="primary" type="submit">Save length</button></div></form></dialog>
+<dialog id="backupExport"><div class="dlg"><h2>Export your projects</h2><p>Save a backup of every project and its progress. Copy it or download a JSON file.</p><textarea id="backupOutput" class="backup-text" readonly aria-label="Knitting progress backup"></textarea><div class="backup-status" id="exportStatus" role="status"></div><div class="backup-dialog-actions"><button class="primary" id="copyBackup" type="button">Copy backup</button><button class="subtle" id="downloadBackup" type="button">Download</button><button class="subtle" id="closeExport" type="button">Close</button></div></div></dialog>
+<dialog id="backupImport"><form class="dlg" id="backupForm"><h2>Import project backup</h2><p>Paste a backup or choose a JSON file. Projects are imported as separate copies so existing progress is not overwritten. Older blanket backups are supported.</p><textarea id="backupInput" class="backup-text" placeholder="Paste backup here" aria-label="Paste backup"></textarea><label class="field">Or choose backup file<input class="backup-file" id="backupFile" type="file" accept=".json,application/json"></label><p class="error" id="backupError" role="alert"></p><div class="dlg-actions"><button type="button" class="subtle" id="cancelImport">Cancel</button><button type="submit" class="primary">Import projects</button></div></form></dialog>
+<dialog id="projectDialog"><form class="dlg dialog-scroll" id="projectForm">
+  <h2 id="projectDialogTitle">New project</h2>
+  <label class="field">Project name<input id="nameInput" maxlength="100" placeholder="e.g. Lavender cardigan" required></label>
+  <label class="field">Craft<select id="typeInput"><option value="Knitting">Knitting</option><option value="Crochet">Crochet</option><option value="Other">Other</option></select></label>
+  <div id="customSettings">
+    <div class="fields-grid"><label class="field">Cast-on / stitch count<input id="stitchesInput" type="number" min="1" max="100000" inputmode="numeric" placeholder="Optional"></label><label class="field">Needle / hook size<input id="needleInput" maxlength="60" placeholder="e.g. US 6"></label></div>
+    <label class="field">Rows per pattern repeat<input id="repeatLengthInput" type="number" inputmode="numeric" min="1" max="100" step="1" placeholder="Optional"><span class="field-help">Leave blank for a simple running row counter.</span></label>
+    <label class="field">Repeat row instructions<textarea id="instructionsInput" rows="4" maxlength="16000" placeholder="Knit all stitches&#10;Purl all stitches"></textarea><span class="field-help">One line per row, starting with row 1. Leave blank lines for rows without instructions.</span></label>
+    <label class="field">Completion goal<select id="goalTypeInput"><option value="none">No goal</option><option value="rows">Total rows</option><option value="length">Length in inches</option></select></label>
+    <label class="field" id="goalAmountField" hidden><span id="goalAmountLabel">Goal</span><input id="goalAmountInput" type="number" min="0.01" max="100000" step="any" inputmode="decimal"></label>
+    <label class="field">Yarn colors (optional)<input id="colorsInput" maxlength="800" placeholder="Lavender, Cream, Sage"><span class="field-help">Separate colors with commas.</span></label>
+  </div>
+  <p id="blanketLocked" hidden>Your original cable pattern, yarn blocks and 36″ length goal are preserved.</p>
+  <label class="field">Pattern notes / link<textarea id="notesInput" maxlength="30000" rows="4" placeholder="Add a pattern reference, sizing notes or instructions."></textarea></label>
+  <p class="error" id="projectError" role="alert"></p><div class="dlg-actions"><button class="subtle" id="projectCancel" type="button">Cancel</button><button class="primary" type="submit" id="projectSubmit">Create project</button></div>
+  <div class="project-management" id="projectManagement" hidden><button class="subtle" type="button" id="archiveProject">Mark complete / archive</button></div>
+</form></dialog>
 <script>
 "use strict";
 const PATTERN = [
-  "K10 P2 K4 P2 K124 P2 K4 P2 K10",
-  "K12 P4 K2 P124 K2 P4 K12",
-  "K10 P2 K4 P2 K124 P2 K4 P2 K10",
-  "K12 P4 K2 P124 K2 P4 K12",
-  "K10 P2 C4F P2 K124 P2 C4B P2 K10",
-  "K12 P4 K2 P124 K2 P4 K12",
-  "K10 P2 K4 P2 K124 P2 K4 P2 K10",
-  "K12 P4 K2 P124 K2 P4 K12"
+ "K10 P2 K4 P2 K124 P2 K4 P2 K10",
+ "K12 P4 K2 P124 K2 P4 K12",
+ "K10 P2 K4 P2 K124 P2 K4 P2 K10",
+ "K12 P4 K2 P124 K2 P4 K12",
+ "K10 P2 C4F P2 K124 P2 C4B P2 K10",
+ "K12 P4 K2 P124 K2 P4 K12",
+ "K10 P2 K4 P2 K124 P2 K4 P2 K10",
+ "K12 P4 K2 P124 K2 P4 K12"
 ];
-const KEY="blanket-row-tracker-v1", COLORS=["Bark","Honey","Olive"];
-const LENGTH_KEY="blanket-length-v1";
+const LEGACY_KEY="blanket-row-tracker-v1",LEGACY_LENGTH="blanket-length-v1",STORE_KEY="blanket-row-tracker-projects-v2";
+const OLD_BACKUP="blanket-row-tracker-backup-v1",BACKUP_SCHEMA="yarn-project-tracker-backup-v2";
+const COLORS=["Bark","Honey","Olive"];
 const BLOCKS=[{color:"Bark",length:8,start:0},{color:"Olive",length:2,start:8},{color:"Honey",length:16,start:10},{color:"Olive",length:2,start:26},{color:"Bark",length:8,start:28}];
-const GOAL=36;
-const formatLength=n=>String(Math.round(n*100)/100);
-const clampLength=n=>Math.max(0,Math.min(GOAL,Math.round(n*100)/100));
-const blockProgress=(total,block)=>Math.max(0,Math.min(block.length,total-block.start));
-const activeBlock=total=>BLOCKS.findIndex(block=>total<block.start+block.length);
-let length=17.5,lengthWritable=true;
-try{const stored=localStorage.getItem(LENGTH_KEY);if(stored!==null&&stored.trim()!==""&&Number.isFinite(Number(stored))&&Number(stored)>=0&&Number(stored)<=GOAL)length=Number(stored)}catch(e){lengthWritable=false}
-
+const MAX_ROWS=799999,MAX_PROJECTS=100,MAX_LENGTH=100000,GOAL=36;
 const $=id=>document.getElementById(id);
-const positionFor=count=>({row:count%8+1,repeat:Math.floor(count/8)+1});
-const countFor=(repeat,row)=>(repeat-1)*8+row-1;
-let state={count:0,color:null,history:[],undo:[]}, writable=true;
-function validSnapshot(obj){return obj&&Number.isSafeInteger(obj.count)&&obj.count>=0&&obj.count<800000&&Array.isArray(obj.history)&&[null,...COLORS].includes(obj.color)}
-try{const saved=JSON.parse(localStorage.getItem(KEY));if(validSnapshot(saved)&&Array.isArray(saved.undo)){state=saved;state.undo=state.undo.filter(validSnapshot)}}catch(e){writable=false}
-function updateSaveStatus(){$("saveStatus").textContent=writable&&lengthWritable?"Progress saves on this device.":"Some progress cannot save automatically in this browser."}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));writable=true}catch(e){writable=false}updateSaveStatus()}
-function setLength(n){if(!Number.isFinite(n))return;length=clampLength(n);try{localStorage.setItem(LENGTH_KEY,String(length));lengthWritable=true}catch(e){lengthWritable=false}renderLength();updateSaveStatus()}
-function renderLength(){
- const index=activeBlock(length),done=index<0,block=done?null:BLOCKS[index];
- $("lengthPercent").textContent=Math.round(length/GOAL*100)+"%";
- $("lengthValue").textContent=formatLength(length);
- $("lengthRemaining").textContent=done?"Finished!":formatLength(GOAL-length)+"″ remaining";
- $("blanketMeter").setAttribute("aria-valuenow",String(length));
- $("blanketMeter").setAttribute("aria-valuetext",formatLength(length)+" of 36 inches, "+Math.round(length/GOAL*100)+" percent complete");
- document.querySelectorAll(".blanket-fill").forEach((el,i)=>{el.style.height=(blockProgress(length,BLOCKS[i])/BLOCKS[i].length*100)+"%"});
- $("lengthSwatch").hidden=done;
- if(done){$("lengthBlockValue").textContent="Blanket length complete";$("lengthBlockNote").textContent="All five color blocks are finished."}
- else{
-  $("lengthSwatch").className="swatch "+block.color;
-  $("lengthBlockValue").textContent=block.color+" · "+formatLength(blockProgress(length,block))+" / "+block.length+"″";
-  const remaining=formatLength(block.start+block.length-length);
-  const target=index<4?(BLOCKS[index+1].color==="Olive"?"the next Olive stripe":BLOCKS[index+1].color):"the final edge";
-  $("lengthBlockNote").textContent=remaining+"″ until "+target;
-  if(index===4&&length<34)$("lengthBlockNote").textContent=formatLength(34-length)+"″ until the top garter border";
- }
- $("lengthMinus").disabled=length<=0;$("lengthPlus").disabled=length>=GOAL;
+const fmt=n=>String(Math.round(n*100)/100);
+const round=n=>Math.round(n*100)/100;
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const uid=()=>typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+const isInt=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
+const str=(s,max)=>typeof s==="string"&&s.length<=max;
+const freshState=()=>({count:0,color:null,history:[],undo:[]});
+const defaultProject=()=>({id:uid(),name:"New project",type:"Knitting",template:"custom",stitches:null,needle:"",repeatLength:0,instructions:[],goalType:"none",goal:0,colors:[],notes:"",archived:false,state:freshState(),length:0});
+function newBlanket(id="original-blanket"){return {...defaultProject(),id,name:"Cable blanket",template:"blanket",stitches:160,needle:"US 6",repeatLength:8,instructions:PATTERN.slice(),goalType:"length",goal:36,colors:COLORS.slice(),length:17.5}}
+function validateRecord(r,legacy=false){
+ if(!r||!isInt(r.row,1,MAX_ROWS+1)||!isInt(r.repeat,1,MAX_ROWS+1)||!(r.color===null||str(r.color,100))||!str(r.time,100))throw Error("Invalid row history.");
+ if(legacy&&(r.row>8||r.repeat>100000||![null,...COLORS].includes(r.color)))throw Error("Invalid blanket row history.");
+ const record={row:r.row,repeat:r.repeat,color:r.color,time:r.time};
+ if(r.absolute!==undefined){if(!isInt(r.absolute,1,MAX_ROWS+1))throw Error("Invalid row number.");record.absolute=r.absolute}
+ return record;
 }
+function validateSnapshot(s,legacy=false){
+ if(!s||!isInt(s.count,0,MAX_ROWS)||!(s.color===null||str(s.color,100))||!Array.isArray(s.history)||s.history.length>8)throw Error("Invalid row progress.");
+ if(legacy&&![null,...COLORS].includes(s.color))throw Error("Invalid blanket yarn color.");
+ return {count:s.count,color:s.color,history:s.history.map(r=>validateRecord(r,legacy))};
+}
+function validateState(s,legacy=false){
+ if(!s||!Array.isArray(s.undo)||s.undo.length>100)throw Error("Invalid undo history.");
+ return {...validateSnapshot(s,legacy),undo:s.undo.map(u=>validateSnapshot(u,legacy))};
+}
+function validateProject(p){
+ if(!p||!str(p.id,150)||!p.id||!str(p.name,100)||!p.name.trim()||!["Knitting","Crochet","Other"].includes(p.type)||!["blanket","custom"].includes(p.template)||typeof p.archived!=="boolean"||!(p.stitches===null||isInt(p.stitches,1,100000))||!str(p.needle,60)||!isInt(p.repeatLength,0,100)||!Array.isArray(p.instructions)||p.instructions.length>100||!p.instructions.every(s=>str(s,16000))||p.instructions.join("\n").length>16000||!str(p.notes,30000)||!Array.isArray(p.colors)||p.colors.length>30||!p.colors.every(c=>str(c,100)&&c.trim())||!["none","rows","length"].includes(p.goalType)||!Number.isFinite(p.length)||p.length<0||p.length>MAX_LENGTH||!Number.isFinite(p.goal)||p.goal<0||p.goal>MAX_LENGTH)throw Error("Invalid project settings.");
+ if(p.goalType==="rows"&&!isInt(p.goal,1,100000)||p.goalType==="length"&&p.goal<=0||p.goalType==="none"&&p.goal!==0||p.instructions.length>p.repeatLength&&p.template==="custom")throw Error("Invalid project goal or repeat.");
+ const clean={id:p.id,name:p.name,type:p.type,template:p.template,stitches:p.stitches,needle:p.needle,repeatLength:p.repeatLength,instructions:p.instructions.slice(),goalType:p.goalType,goal:p.goal,colors:[...new Set(p.colors)],notes:p.notes,archived:p.archived,state:validateState(p.state,p.template==="blanket"),length:p.length};
+ if(clean.template==="blanket"){
+  if(clean.length>GOAL)throw Error("Invalid blanket length.");
+  Object.assign(clean,{type:"Knitting",stitches:160,needle:"US 6",repeatLength:8,instructions:PATTERN.slice(),goalType:"length",goal:GOAL,colors:COLORS.slice()});
+ }
+ return clean;
+}
+function validateCollection(data){
+ if(!data||data.schema!==BACKUP_SCHEMA||!Array.isArray(data.projects)||data.projects.length>MAX_PROJECTS)throw Error("Invalid project backup.");
+ const projects=data.projects.map(validateProject);
+ if(new Set(projects.map(p=>p.id)).size!==projects.length)throw Error("Duplicate project IDs.");
+ return {schema:BACKUP_SCHEMA,projects,activeId:projects.some(p=>p.id===data.activeId)?data.activeId:projects[0]?.id??null};
+}
+function fromLegacyBackup(data){
+ if(!data||data.schema!==OLD_BACKUP||!Number.isFinite(data.length)||data.length<0||data.length>GOAL)throw Error("This is not a valid blanket backup.");
+ const p=newBlanket(uid());p.state=validateState(data.state,true);p.length=data.length;return p;
+}
+let collection=null,writable=true,recovery=false,storageWarning="";
+function loadCollection(){
+ let saved=null,oldState=null,oldLength=null;
+ try{saved=localStorage.getItem(STORE_KEY);oldState=localStorage.getItem(LEGACY_KEY);oldLength=localStorage.getItem(LEGACY_LENGTH)}catch(e){writable=false;storageWarning="Device storage is unavailable. Export a backup before closing the app."}
+ if(saved!==null){
+  try{return validateCollection(JSON.parse(saved))}
+  catch(e){recovery=true;writable=false;storageWarning="Saved project data could not be read. The original storage is untouched. Import a backup or export your current view before closing."}
+ }
+ const p=newBlanket();
+ if(oldState!==null){
+  try{p.state=validateState(JSON.parse(oldState),true)}
+  catch(e){recovery=true;writable=false;storageWarning="Older row data needs recovery. The original saved data has not been overwritten."}
+ }
+ if(oldLength!==null){
+  if(oldLength.trim()!==""&&Number.isFinite(Number(oldLength))&&Number(oldLength)>=0&&Number(oldLength)<=GOAL)p.length=Number(oldLength);
+  else {recovery=true;writable=false;storageWarning="Older length data needs recovery. The original saved data has not been overwritten."}
+ }
+ return {schema:BACKUP_SCHEMA,activeId:p.id,projects:[p]};
+}
+collection=loadCollection();
+const active=()=>collection.projects.find(p=>p.id===collection.activeId);
+const blanket=p=>p?.template==="blanket";
+const rlen=p=>p.repeatLength;
+const positionFor=(p,count=p.state.count)=>p.repeatLength?{row:count%p.repeatLength+1,repeat:Math.floor(count/p.repeatLength)+1}:{row:count+1,repeat:1};
+const countFor=(p,repeat,row)=>(repeat-1)*p.repeatLength+row-1;
+function updateSaveStatus(){
+ $("saveStatus").textContent=storageWarning||(!writable?"Progress could not save. Export a backup before closing.":"All projects save on this device.");
+}
+function save(){
+ if(recovery){updateSaveStatus();return false}
+ try{localStorage.setItem(STORE_KEY,JSON.stringify(collection));writable=true;storageWarning="";updateSaveStatus();return true}
+ catch(e){writable=false;storageWarning="Device storage is full or unavailable. Export a backup before closing.";updateSaveStatus();return false}
+}
+save();
+function option(value,label){const el=document.createElement("option");el.value=value;el.textContent=label;return el}
+function selectProject(id){if(!collection.projects.some(p=>p.id===id))return;collection.activeId=id;save();render()}
+function renderProjectMenu(){
+ const select=$("projectSelect");select.replaceChildren();
+ const inProgress=collection.projects.filter(p=>!p.archived),archived=collection.projects.filter(p=>p.archived);
+ for(const [list,label] of [[inProgress,"Active projects"],[archived,"Completed / archived"]]){
+  if(!list.length)continue;
+  const group=document.createElement("optgroup");group.label=label;
+  list.forEach(p=>group.append(option(p.id,p.name)));select.append(group);
+ }
+ if(!collection.projects.length)select.append(option("","No projects"));
+ select.value=collection.activeId??"";select.disabled=!collection.projects.length;$("editProject").disabled=!active();
+ $("projectStatus").textContent=inProgress.length+" active"+(archived.length?" · "+archived.length+" archived":"")+(active()?.archived?" · Viewing archived project":"");
+}
+function dotFor(color){
+ const dot=document.createElement("span");dot.className="swatch";
+ if(COLORS.includes(color))dot.classList.add(color);
+ else{let hash=0;for(const ch of color)hash=(hash*31+ch.charCodeAt(0))>>>0;dot.style.backgroundColor="hsl("+(hash%360)+" 42% 63%)"}
+ return dot;
+}
+const blockProgress=(total,block)=>clamp(total-block.start,0,block.length);
+const activeBlock=total=>BLOCKS.findIndex(block=>total<block.start+block.length);
+function renderLength(p){
+ const isBlanket=blanket(p),length=p.length,archived=p.archived;
+ $("blanketCompletion").hidden=!isBlanket;$("genericCompletion").hidden=isBlanket||p.goalType==="none";
+ if(isBlanket){
+  const index=activeBlock(length),done=index<0,block=done?null:BLOCKS[index];
+  $("lengthPercent").textContent=Math.round(length/GOAL*100)+"%";$("lengthValue").textContent=fmt(length);
+  $("lengthRemaining").textContent=done?"Finished!":fmt(GOAL-length)+"″ remaining";
+  $("blanketMeter").setAttribute("aria-valuenow",String(length));
+  $("blanketMeter").setAttribute("aria-valuetext",fmt(length)+" of 36 inches, "+Math.round(length/GOAL*100)+" percent complete");
+  document.querySelectorAll(".blanket-fill").forEach((el,i)=>{el.style.height=(blockProgress(length,BLOCKS[i])/BLOCKS[i].length*100)+"%"});
+  $("lengthSwatch").hidden=done;
+  if(done){$("lengthBlockValue").textContent="Blanket length complete";$("lengthBlockNote").textContent="All five color blocks are finished."}
+  else{
+   $("lengthSwatch").className="swatch "+block.color;
+   $("lengthBlockValue").textContent=block.color+" · "+fmt(blockProgress(length,block))+" / "+block.length+"″";
+   const target=index<4?(BLOCKS[index+1].color==="Olive"?"the next Olive stripe":BLOCKS[index+1].color):"the final edge";
+   $("lengthBlockNote").textContent=fmt(block.start+block.length-length)+"″ until "+target;
+   if(index===4&&length<34)$("lengthBlockNote").textContent=fmt(34-length)+"″ until the top garter border";
+  }
+  $("lengthMinus").disabled=archived||length<=0;$("lengthPlus").disabled=archived||length>=GOAL;$("measure").disabled=archived;
+ }else if(p.goalType!=="none"){
+  const measured=p.goalType==="length",val=measured?length:p.state.count,percent=clamp(val/p.goal*100,0,100),unit=measured?"″":" rows";
+  $("genericPercent").textContent=Math.round(percent)+"%";$("genericValue").textContent=fmt(val);
+  $("genericUnit").textContent=" / "+fmt(p.goal)+unit;
+  $("genericRemaining").textContent=val>=p.goal?"Goal reached!":fmt(p.goal-val)+unit+" remaining";
+  $("genericMeter").setAttribute("aria-valuemax",String(p.goal));$("genericMeter").setAttribute("aria-valuenow",String(Math.min(val,p.goal)));$("genericMeter").setAttribute("aria-valuetext",fmt(val)+" of "+fmt(p.goal)+unit);
+  $("genericFill").style.width=percent+"%";$("genericLengthActions").hidden=!measured;
+  $("genericMinus").disabled=archived||length<=0;$("genericPlus").disabled=archived||length>=MAX_LENGTH;$("genericMeasure").disabled=archived;
+ }
+}
+function setLength(n){const p=active();if(!p||p.archived||!Number.isFinite(n))return;p.length=clamp(round(n),0,blanket(p)?GOAL:MAX_LENGTH);save();renderLength(p)}
 function refreshMeasureInput(){
- const mode=$("measureMode").value;
- const block=mode==="total"?null:BLOCKS[Number(mode)];
- $("measureInput").max=String(block?block.length:GOAL);
- $("measureInput").value=formatLength(block?blockProgress(length,block):length);
- $("measureHint").textContent=block?"Previous blocks count as "+block.start+"″. Enter up to "+block.length+"″ in this block.":"Measure from your cast-on edge, including the bottom border.";
+ const p=active(),mode=$("measureMode").value,b=blanket(p)&&mode!=="total"?BLOCKS[Number(mode)]:null;
+ $("measureInput").max=String(b?b.length:blanket(p)?GOAL:MAX_LENGTH);
+ $("measureInput").value=fmt(b?blockProgress(p.length,b):p.length);
+ $("measureHint").textContent=b?"Previous blocks count as "+b.start+"″. Enter up to "+b.length+"″ in this block.":blanket(p)?"Measure from your cast-on edge, including the bottom border.":"Enter the full length knitted or crocheted so far.";
  $("measurementError").textContent="";
 }
-$("lengthMinus").addEventListener("click",()=>setLength(length-.5));
-$("lengthPlus").addEventListener("click",()=>setLength(length+.5));
-$("measure").addEventListener("click",()=>{const active=activeBlock(length);$("measureMode").value=active<0?"total":String(active);refreshMeasureInput();$("measurement").showModal()});
+function showMeasure(){
+ const p=active();if(!p||p.archived)return;
+ const isBlanket=blanket(p),index=activeBlock(p.length);
+ $("measurementTitle").textContent=isBlanket?"Set blanket measurement":"Set project measurement";
+ $("measurementDescription").textContent=isBlanket?"Enter the total knitted length, or just the number of inches knitted in your current color block.":"Enter the total length of this project in inches.";
+ $("measureModeField").hidden=!isBlanket;$("measureMode").value=isBlanket&&index>=0?String(index):"total";
+ refreshMeasureInput();$("measurement").showModal();
+}
+["lengthMinus","genericMinus"].forEach(id=>$(id).addEventListener("click",()=>setLength(active().length-.5)));
+["lengthPlus","genericPlus"].forEach(id=>$(id).addEventListener("click",()=>setLength(active().length+.5)));
+["measure","genericMeasure"].forEach(id=>$(id).addEventListener("click",showMeasure));
 $("measureMode").addEventListener("change",refreshMeasureInput);
 $("measureCancel").addEventListener("click",()=>$("measurement").close());
 $("measurementForm").addEventListener("submit",e=>{
- e.preventDefault();const mode=$("measureMode").value,block=mode==="total"?null:BLOCKS[Number(mode)],n=Number($("measureInput").value),max=block?block.length:GOAL;
+ e.preventDefault();const p=active(),mode=$("measureMode").value,b=blanket(p)&&mode!=="total"?BLOCKS[Number(mode)]:null,n=Number($("measureInput").value),max=b?b.length:blanket(p)?GOAL:MAX_LENGTH;
  if(!Number.isFinite(n)||n<0||n>max||$("measureInput").value.trim()===""){$("measurementError").textContent="Enter a length from 0 to "+max+" inches.";return}
- setLength(n+(block?block.start:0));$("measurement").close()
+ setLength(n+(b?b.start:0));$("measurement").close();
 });
-
-function checkpoint(){state.undo.push({count:state.count,color:state.color,history:state.history.slice()});if(state.undo.length>100)state.undo.shift()}
-function finish(){if(state.count>=799999)return;checkpoint();const pos=positionFor(state.count);state.history.unshift({row:pos.row,repeat:pos.repeat,color:state.color,time:new Date().toISOString()});state.history=state.history.slice(0,8);state.count++;save();render()}
-function undo(){const prev=state.undo.pop();if(!prev)return;state.count=prev.count;state.color=prev.color;state.history=prev.history;save();render()}
-function setPosition(repeat,row){const count=countFor(repeat,row);if(count===state.count)return;checkpoint();state.count=count;state.history=[];save();render()}
-function setColor(color){if(!COLORS.includes(color)||color===state.color)return;checkpoint();state.color=color;save();render()}
+function checkpoint(p){const s=p.state;s.undo.push({count:s.count,color:s.color,history:s.history.slice()});if(s.undo.length>100)s.undo.shift()}
+function finish(){
+ const p=active();if(!p||p.archived||p.state.count>=MAX_ROWS)return;const s=p.state;checkpoint(p);const pos=positionFor(p);
+ const record={row:pos.row,repeat:pos.repeat,color:s.color,time:new Date().toISOString()};if(!blanket(p))record.absolute=s.count+1;
+ s.history.unshift(record);s.history=s.history.slice(0,8);s.count++;save();render();
+}
+function undo(){const p=active();if(!p||p.archived)return;const s=p.state,prev=s.undo.pop();if(!prev)return;s.count=prev.count;s.color=prev.color;s.history=prev.history;save();render()}
+function setPosition(count){const p=active();if(!p||p.archived||!isInt(count,0,MAX_ROWS)||count===p.state.count)return;checkpoint(p);p.state.count=count;p.state.history=[];save();render()}
+function setColor(color){const p=active();if(!p||p.archived||!p.colors.includes(color)||color===p.state.color)return;checkpoint(p);p.state.color=color;save();render()}
 function render(){
- const {row,repeat}=positionFor(state.count),cable=row===5,rs=row%2===1,remaining=(5-row+8)%8;
- $("row").textContent=row;$("repeat").textContent="Repeat "+repeat;$("side").textContent=cable?"Cable cross":rs?"Right side":"Wrong side";$("side").className=cable?"chip cross":"chip";
- $("inRepeat").textContent=(row-1)+" of 8 rows done";$("cableCountdown").textContent=remaining===0?"Cross cables now":"Cable cross in "+remaining+" row"+(remaining===1?"":"s");
- const steps=$("steps");steps.replaceChildren();for(let i=1;i<=8;i++){const span=document.createElement("span");span.className="step "+(i<row?"done ":"")+(i===row?"current ":"")+(i===5?"cable":"");span.textContent=i;span.setAttribute("aria-label","Row "+i+(i===5?", cable cross":"")+(i===row?", current":i<row?", finished":""));if(i===row)span.setAttribute("aria-current","step");steps.append(span)}
- $("instructionTitle").textContent="Row "+row+" instructions";$("sequence").replaceChildren();for(const stitch of PATTERN[row-1].split(" ")){const el=document.createElement("span");el.className="stitch"+(stitch.startsWith("C")?" cable":"");el.textContent=stitch;$("sequence").append(el)}
- $("tip").textContent=cable?"C4F = hold 2 stitches in front. C4B = hold 2 stitches in back.":rs?"Right side faces you.":"Wrong side faces you.";
- $("total").textContent=state.count.toLocaleString();$("repeatsDone").textContent=Math.floor(state.count/8).toLocaleString();$("undo").disabled=!state.undo.length;
- for(const btn of document.querySelectorAll(".color"))btn.setAttribute("aria-pressed",String(btn.dataset.color===state.color));
- $("colorNote").textContent=state.color?"Working in "+state.color+". Keep the repeat continuous when changing yarn.":"Choose your current color. Changing color won't reset your row.";
- const list=$("history");list.replaceChildren();$("empty").hidden=state.history.length>0;
- for(const record of state.history.slice(0,5)){const li=document.createElement("li");li.className="entry";const name=document.createElement("div");name.textContent="Repeat "+record.repeat+" · Row "+record.row;const sub=document.createElement("small");sub.textContent=record.row===5?"Cable cross":"Finished";name.append(document.createElement("br"),sub);li.append(name);if(COLORS.includes(record.color)){const color=document.createElement("span");color.className="row-color";const dot=document.createElement("span");dot.className="swatch "+record.color;color.append(dot,document.createTextNode(record.color));li.append(color)}list.append(li)}
- updateSaveStatus();
+ renderProjectMenu();const p=active();
+ document.querySelectorAll(".project-content").forEach(el=>el.hidden=!p);
+ $("emptyProjects").hidden=!!p;
+ if(!p){updateSaveStatus();return}
+ const s=p.state,n=rlen(p),isBlanket=blanket(p),{row,repeat}=positionFor(p),cable=isBlanket&&row===5,rs=row%2===1;
+ $("projectTitle").textContent=p.name;$("projectType").textContent=p.archived?"Archived "+p.type.toLowerCase()+" project":p.type+" project";
+ const meta=[p.stitches?p.stitches+" stitches":"",n?n+"-row "+(isBlanket?"cable ":"")+"repeat":"",p.needle].filter(Boolean).join(" · ");
+ $("projectMeta").textContent=meta||"Simple row counter";$("edit").disabled=p.archived;
+ $("row").textContent=row;$("row").classList.toggle("long",String(row).length>3);
+ $("denom").textContent=n?"/ "+n:"";$("denom").hidden=!n;$("repeat").hidden=!n;$("repeat").textContent="Repeat "+repeat;
+ $("side").textContent=isBlanket?(cable?"Cable cross":rs?"Right side":"Wrong side"):(p.type==="Crochet"?"Crochet":"Row tracker");
+ $("side").className=cable?"chip cross":"chip";$("repeatCaption").hidden=!n;
+ $("inRepeat").textContent=(row-1)+" of "+n+" rows done";
+ const remaining=(5-row+8)%8;$("cableCountdown").textContent=isBlanket?(remaining===0?"Cross cables now":"Cable cross in "+remaining+" row"+(remaining===1?"":"s")):"";
+ const steps=$("steps");steps.replaceChildren();steps.hidden=!n||n>16;$("repeatTrack").hidden=n<=16;
+ if(n&&n<=16){steps.style.gridTemplateColumns="repeat("+Math.min(n,8)+",minmax(0,1fr))";for(let i=1;i<=n;i++){const span=document.createElement("span");span.className="step "+(i<row?"done ":"")+(i===row?"current ":"")+(isBlanket&&i===5?"cable":"");span.textContent=i;span.setAttribute("aria-label","Row "+i+(isBlanket&&i===5?", cable cross":"")+(i===row?", current":i<row?", finished":""));if(i===row)span.setAttribute("aria-current","step");steps.append(span)}}
+ $("repeatFill").style.width=n?(row-1)/n*100+"%":"0";
+ const instruction=n?p.instructions[row-1]||"":"";
+ $("instructionBox").hidden=!instruction&&!isBlanket;$("instructionTitle").textContent="Row "+row+" instructions";$("sequence").replaceChildren();
+ if(isBlanket){for(const stitch of instruction.split(" ")){const el=document.createElement("span");el.className="stitch"+(stitch.startsWith("C")?" cable":"");el.textContent=stitch;$("sequence").append(el)}}
+ else if(instruction){const el=document.createElement("div");el.className="row-instructions";el.textContent=instruction;$("sequence").append(el)}
+ $("tip").textContent=isBlanket?(cable?"C4F = hold 2 stitches in front. C4B = hold 2 stitches in back.":rs?"Right side faces you.":"Wrong side faces you."):"";
+ $("total").textContent=s.count.toLocaleString();$("totalLabel").textContent=isBlanket?"Body rows completed":"Rows completed";$("repeatStat").hidden=!n;$("stats").style.gridTemplateColumns=n?"1fr 1fr":"1fr";$("repeatsDone").textContent=n?Math.floor(s.count/n).toLocaleString():"0";
+ $("finish").disabled=p.archived||s.count>=MAX_ROWS;$("undo").disabled=p.archived||!s.undo.length;
+ $("colorCard").hidden=!p.colors.length&&!s.color;
+ const colors=$("colors");colors.replaceChildren();
+ for(const c of p.colors){const btn=document.createElement("button");btn.className="color";btn.type="button";btn.dataset.color=c;btn.disabled=p.archived;btn.setAttribute("aria-pressed",String(c===s.color));btn.append(dotFor(c),document.createTextNode(c));btn.addEventListener("click",()=>setColor(c));colors.append(btn)}
+ $("colorNote").textContent=s.color?"Working in "+s.color+". Changing yarn won't reset your rows.":"Choose your current yarn color.";
+ const list=$("history");list.replaceChildren();$("empty").hidden=s.history.length>0;
+ for(const record of s.history.slice(0,5)){
+  const li=document.createElement("li");li.className="entry";const name=document.createElement("div");
+  name.textContent=isBlanket?"Repeat "+record.repeat+" · Row "+record.row:record.absolute?"Row "+record.absolute+(record.repeat>1?" · Repeat "+record.repeat:""):"Row "+record.row;
+  const sub=document.createElement("small");sub.textContent=isBlanket&&record.row===5?"Cable cross":"Finished";name.append(document.createElement("br"),sub);li.append(name);
+  if(record.color){const color=document.createElement("span");color.className="row-color";color.append(dotFor(record.color),document.createTextNode(record.color));li.append(color)}list.append(li);
+ }
+ $("blanketPattern").hidden=!isBlanket;$("genericPattern").hidden=isBlanket&&!p.notes||!isBlanket&&!p.notes&&!p.instructions.some(Boolean);
+ $("projectNotes").textContent=p.notes;$("projectNotes").hidden=!p.notes;
+ const table=$("genericPatternTable");table.replaceChildren();$("genericTableWrap").hidden=isBlanket||!p.instructions.some(Boolean);
+ if(!isBlanket)p.instructions.forEach((instruction,i)=>{if(!instruction)return;const tr=document.createElement("tr"),a=document.createElement("td"),b=document.createElement("td");a.textContent="Row "+(i+1);b.textContent=instruction;tr.append(a,b);table.append(tr)});
+ renderLength(p);updateSaveStatus();
 }
 $("finish").addEventListener("click",finish);$("undo").addEventListener("click",undo);
-document.querySelectorAll(".color").forEach(b=>b.addEventListener("click",()=>setColor(b.dataset.color)));
-$("edit").addEventListener("click",()=>{const p=positionFor(state.count);$("repeatInput").value=p.repeat;$("rowInput").value=p.row;$("positionError").textContent="";$("position").showModal()});
+$("projectSelect").addEventListener("change",e=>selectProject(e.target.value));
+$("edit").addEventListener("click",()=>{
+ const p=active(),pos=positionFor(p),n=p.repeatLength;
+ $("absoluteField").hidden=!!n;$("absoluteInput").disabled=!!n;$("absoluteInput").required=!n;$("absoluteInput").value=p.state.count;
+ $("repeatField").hidden=!n;$("repeatInput").disabled=!n;$("repeatInput").required=!!n;
+ $("nextRowField").hidden=!n;$("rowInput").disabled=!n;$("rowInput").replaceChildren();
+ if(n){$("repeatInput").max=Math.floor(MAX_ROWS/n)+1;$("repeatInput").value=pos.repeat;for(let i=1;i<=n;i++)$("rowInput").append(option(String(i),"Row "+i+(blanket(p)?i===5?" — cable crosses":i%2?" — right side":" — wrong side":"")));$("rowInput").value=pos.row;}
+ $("positionHint").textContent=n?"Enter the next row within the repeat.":"Enter the number of rows you have already completed.";
+ $("positionError").textContent="";$("position").showModal();
+});
 $("cancel").addEventListener("click",()=>$("position").close());
-$("positionForm").addEventListener("submit",e=>{e.preventDefault();const repeat=Number($("repeatInput").value),row=Number($("rowInput").value);if(!Number.isInteger(repeat)||repeat<1||repeat>100000||!Number.isInteger(row)||row<1||row>8){$("positionError").textContent="Enter a valid repeat and row number.";return}setPosition(repeat,row);$("position").close()});
+$("positionForm").addEventListener("submit",e=>{
+ e.preventDefault();const p=active(),r=Number($("repeatInput").value),row=Number($("rowInput").value),n=p.repeatLength,count=n?countFor(p,r,row):Number($("absoluteInput").value);
+ if(!isInt(count,0,MAX_ROWS)||n&&(!isInt(r,1,MAX_ROWS+1)||!isInt(row,1,n))){$("positionError").textContent="Enter a valid row position.";return}
+ setPosition(count);$("position").close()
+});
 PATTERN.forEach((row,i)=>{const tr=document.createElement("tr"),a=document.createElement("td"),b=document.createElement("td");a.textContent="Row "+(i+1);b.textContent=row;tr.append(a,b);$("patternTable").append(tr)});
-const BACKUP_SCHEMA="blanket-row-tracker-backup-v1";
-function makeBackup(){return JSON.stringify({schema:BACKUP_SCHEMA,exportedAt:new Date().toISOString(),state,length})}
-const validRecord=r=>r&&Number.isInteger(r.row)&&r.row>=1&&r.row<=8&&Number.isInteger(r.repeat)&&r.repeat>=1&&r.repeat<=100000&&[null,...COLORS].includes(r.color)&&typeof r.time==="string";
-function sanitizeSnapshot(snapshot){
- if(!validSnapshot(snapshot)||snapshot.history.length>8||!snapshot.history.every(validRecord))throw Error("The row history is invalid.");
- return {count:snapshot.count,color:snapshot.color,history:snapshot.history.map(r=>({row:r.row,repeat:r.repeat,color:r.color,time:r.time}))};
+let editingId=null;
+function syncGoal(){
+ const type=$("goalTypeInput").value,show=type!=="none"&&!$("customSettings").hidden;
+ $("goalAmountField").hidden=!show;$("goalAmountInput").disabled=!show;$("goalAmountInput").required=show;
+ $("goalAmountLabel").textContent=type==="rows"?"Target total rows":"Target length (inches)";
+ $("goalAmountInput").min=type==="rows"?"1":"0.01";$("goalAmountInput").step=type==="rows"?"1":"any";
 }
+function showProjectForm(edit){
+ const p=edit?active():defaultProject();if(!p)return;
+ editingId=edit?p.id:null;$("projectDialogTitle").textContent=edit?"Project settings":"New project";$("projectSubmit").textContent=edit?"Save project":"Create project";
+ $("nameInput").value=edit?p.name:"";$("typeInput").value=p.type;$("typeInput").disabled=blanket(p);
+ $("customSettings").hidden=blanket(p);$("customSettings").querySelectorAll("input,select,textarea").forEach(el=>el.disabled=blanket(p));
+ $("blanketLocked").hidden=!blanket(p);$("stitchesInput").value=p.stitches??"";$("needleInput").value=p.needle;
+ $("repeatLengthInput").value=p.repeatLength||"";$("instructionsInput").value=p.instructions.join("\n");$("goalTypeInput").value=p.goalType;
+ $("goalAmountInput").value=p.goal||"";$("colorsInput").value=p.colors.join(", ");$("notesInput").value=p.notes;
+ $("projectManagement").hidden=!edit;$("archiveProject").textContent=p.archived?"Reopen project":"Mark complete / archive";
+ $("projectError").textContent="";syncGoal();$("projectDialog").showModal();
+}
+$("newProject").addEventListener("click",()=>showProjectForm(false));$("emptyNew").addEventListener("click",()=>showProjectForm(false));
+$("editProject").addEventListener("click",()=>showProjectForm(true));$("projectCancel").addEventListener("click",()=>$("projectDialog").close());$("goalTypeInput").addEventListener("change",syncGoal);
+$("projectForm").addEventListener("submit",e=>{
+ e.preventDefault();try{
+  const existing=editingId?collection.projects.find(p=>p.id===editingId):null;if(!existing&&collection.projects.length>=MAX_PROJECTS)throw Error("Export a backup before adding more than 100 projects.");
+  const p=existing?{...existing}:defaultProject();p.name=$("nameInput").value.trim();p.notes=$("notesInput").value.trim();
+  if(!p.name)throw Error("Enter a project name.");
+  if(!blanket(p)){
+   p.type=$("typeInput").value;p.stitches=$("stitchesInput").value?Number($("stitchesInput").value):null;p.needle=$("needleInput").value.trim();
+   p.repeatLength=$("repeatLengthInput").value?Number($("repeatLengthInput").value):0;
+   let instructions=$("instructionsInput").value.split(/\r?\n/).map(line=>line.trim());while(instructions.length&&instructions.at(-1)==="")instructions.pop();
+   if(instructions.length&&!p.repeatLength)throw Error("Enter the number of rows per repeat to use row instructions.");
+   if(instructions.length>p.repeatLength)throw Error("Instructions have more lines than rows in the repeat.");
+   p.instructions=instructions;p.goalType=$("goalTypeInput").value;p.goal=p.goalType==="none"?0:Number($("goalAmountInput").value);
+   p.colors=[...new Set($("colorsInput").value.split(",").map(x=>x.trim()).filter(Boolean))];
+   if(p.colors.length>30||p.colors.some(c=>c.length>100))throw Error("Use up to 30 yarn colors (100 characters each).");
+  }
+  const cleaned=validateProject(p);
+  if(existing)collection.projects[collection.projects.findIndex(x=>x.id===existing.id)]=cleaned;else collection.projects.push(cleaned);
+  collection.activeId=cleaned.id;save();render();$("projectDialog").close();
+ }catch(err){$("projectError").textContent=err.message||"Could not save project."}
+});
+$("archiveProject").addEventListener("click",()=>{
+ const p=collection.projects.find(x=>x.id===editingId);if(!p)return;p.archived=!p.archived;save();render();$("projectDialog").close();
+});
+function makeBackup(){return JSON.stringify({...collection,exportedAt:new Date().toISOString()})}
 function parseBackup(raw){
- const b=JSON.parse(raw);
- if(!b||b.schema!==BACKUP_SCHEMA||!b.state||!Array.isArray(b.state.undo)||b.state.undo.length>100||!Number.isFinite(b.length)||b.length<0||b.length>GOAL)throw Error("This is not a valid blanket tracker backup.");
- return {state:{...sanitizeSnapshot(b.state),undo:b.state.undo.map(sanitizeSnapshot)},length:b.length};
+ if(!raw.trim())throw Error("Paste or choose a backup file.");
+ if(raw.length>10000000)throw Error("This backup is too large.");
+ const b=JSON.parse(raw);return b?.schema===OLD_BACKUP?[fromLegacyBackup(b)]:validateCollection(b).projects;
 }
 $("exportProgress").addEventListener("click",()=>{$("backupOutput").value=makeBackup();$("exportStatus").textContent="";$("backupExport").showModal()});
 $("closeExport").addEventListener("click",()=>$("backupExport").close());
-$("copyBackup").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("backupOutput").value);$("exportStatus").textContent="Backup copied. Paste it into the other tracker."}catch(e){$("backupOutput").focus();$("backupOutput").select();$("exportStatus").textContent="Select and copy the backup text manually."}});
-$("downloadBackup").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([$("backupOutput").value],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="blanket-progress-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);$("exportStatus").textContent="Backup file created."});
+$("copyBackup").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("backupOutput").value);$("exportStatus").textContent="Backup copied."}catch(e){$("backupOutput").focus();$("backupOutput").select();$("exportStatus").textContent="Select and copy the backup text manually."}});
+$("downloadBackup").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([$("backupOutput").value],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="yarn-projects-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);$("exportStatus").textContent="Backup file created."});
 $("importProgress").addEventListener("click",()=>{$("backupInput").value="";$("backupFile").value="";$("backupError").textContent="";$("backupImport").showModal()});
-$("backupFile").addEventListener("change",async()=>{const file=$("backupFile").files[0];if(file){if(file.size>2000000){$("backupError").textContent="This backup file is too large.";return}try{$("backupInput").value=await file.text();$("backupError").textContent=""}catch(e){$("backupError").textContent="Could not read the backup file."}}});
+$("backupFile").addEventListener("change",async()=>{const file=$("backupFile").files[0];if(file){if(file.size>10000000){$("backupError").textContent="This backup file is too large.";return}try{$("backupInput").value=await file.text();$("backupError").textContent=""}catch(e){$("backupError").textContent="Could not read the backup file."}}});
 $("cancelImport").addEventListener("click",()=>$("backupImport").close());
-$("backupForm").addEventListener("submit",e=>{e.preventDefault();try{const restored=parseBackup($("backupInput").value);state=restored.state;save();setLength(restored.length);render();$("backupImport").close()}catch(err){$("backupError").textContent=err.message||"Invalid backup. No progress was changed."}});
-render();renderLength();
+$("backupForm").addEventListener("submit",e=>{
+ e.preventDefault();try{
+  const imported=parseBackup($("backupInput").value);
+  if(!imported.length)throw Error("This backup contains no projects.");
+  if(imported.length+collection.projects.length>MAX_PROJECTS)throw Error("Import would exceed the 100 project limit.");
+  // Recovery is explicit: retain unreadable v2 data before allowing a valid import to become the new saved collection.
+  if(recovery){
+   try{const bad=localStorage.getItem(STORE_KEY);if(bad!==null)localStorage.setItem(STORE_KEY+"-recovery-"+Date.now(),bad)}
+   catch(e){throw Error("Could not preserve the original storage. Export your backup and free device storage before importing.")}
+   recovery=false;
+  }
+  const names=new Set(collection.projects.map(p=>p.name));
+  const copies=imported.map(p=>{let name=p.name;if(names.has(name)){let i=1;do{name=p.name.slice(0,80)+" (import "+i+")";i++}while(names.has(name))}names.add(name);return {...p,id:uid(),name}});
+  collection.projects.push(...copies);collection.activeId=copies[0].id;
+  save();render();$("backupImport").close();
+ }catch(err){$("backupError").textContent=err.message||"Invalid backup. No progress was changed."}
+});
+render();
 </script>
 <script>
 "use strict";
 // For every future release, increment this APP_VERSION, version.json, and sw.js CACHE_VERSION together.
-const APP_VERSION="3.0.2";
+const APP_VERSION="4.0.0";
 const updateBtn=document.getElementById("checkUpdate"),updateStatus=document.getElementById("updateStatus");
 const UPDATE_ATTEMPT_KEY="blanket-app-update-attempt";
 let updateInProgress=false,registration=null,availableVersion=null;
@@ -205,7 +463,7 @@ document.getElementById("appVersion").textContent="Version "+APP_VERSION;
 function clearAttemptForCurrentVersion(){try{const attempt=JSON.parse(sessionStorage.getItem(UPDATE_ATTEMPT_KEY));if(attempt?.version===APP_VERSION)sessionStorage.removeItem(UPDATE_ATTEMPT_KEY)}catch(e){}}
 clearAttemptForCurrentVersion();
 function applyUpdate(version,manual){
- if(document.querySelector("dialog[open]")){updateStatus.textContent="Update ready. Close the measurement or position window, then check again.";return}
+ if(document.querySelector("dialog[open]")){updateStatus.textContent="Update ready. Close the open dialog, then check again.";return}
  if(!manual){
    try{const prev=JSON.parse(sessionStorage.getItem(UPDATE_ATTEMPT_KEY));if(prev?.version===version&&Date.now()-prev.time<60000){updateStatus.textContent="Update ready — tap Check for updates to reload.";return}}catch(e){}
  }
@@ -252,3 +510,4 @@ checkForUpdate();
 </script>
 </body>
 </html>
+

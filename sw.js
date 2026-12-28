@@ -1,6 +1,6 @@
 "use strict";
 // Keep this release in sync with APP_VERSION in index.html and version.json.
-const CACHE_VERSION="3.0.2";
+const CACHE_VERSION="4.0.0";
 const CACHE_PREFIX="blanket-tracker-shell-";
 const CACHE_NAME=CACHE_PREFIX+CACHE_VERSION;
 const BASE=new URL("./",self.location.href);
@@ -26,7 +26,7 @@ self.addEventListener("fetch",event=>{
     if(r.ok&&r.headers.get("content-type")?.includes("text/html"))await cache.put(BASE.href,r.clone());
     if(r.ok)return r;
     return(await cache.match(BASE.href))||r;
-   }catch(e){return(await cache.match(BASE.href))||new Response("You're offline. Reconnect and reopen Blanket Row Tracker.",{status:503,headers:{"Content-Type":"text/plain;charset=utf-8"}})}
+   }catch(e){return(await cache.match(BASE.href))||new Response("You're offline. Reconnect and reopen Yarn Project Tracker.",{status:503,headers:{"Content-Type":"text/plain;charset=utf-8"}})}
   })());return;
  }
  const asset=new URL(url.pathname,BASE.origin).href;
@@ -36,3 +36,4 @@ self.addEventListener("fetch",event=>{
   catch(e){return(await cache.match(asset))||Response.error()}
  })());
 });
+

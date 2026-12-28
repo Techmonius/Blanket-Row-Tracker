@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Blanket Row Tracker",
-  "short_name": "Blanket Tracker",
-  "description": "Track your knitting rows and blanket length progress.",
+  "name": "Yarn Project Tracker",
+  "short_name": "Yarn Tracker",
+  "description": "Track rows, repeats, progress and patterns across knitting and crochet projects.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -29,3 +29,4 @@
     }
   ]
 }
+
